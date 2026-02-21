@@ -1,0 +1,68 @@
+Android malware:
+1. Monitor incoming messages and notifications.
+	TARGET:
+		1. calls
+		2. SMS
+		3.Social media updates
+		4. App-specific alerts (reminders, status messages)
+		5. Incoming phone calls
+		6. Ongoing call status (active call)
+		7. Email alerts
+		8. Ignore System & Ongoing Event Notifications
+
+
+	PERMISSIONS:
+		Notification Listener (Notification access)
+		ACCESS_NOTIFICATIONS (system-level)
+		SMS read / SMS Retriever
+		Accessibility
+		POST_NOTIFICATIONS
+
+	FEATURE:
+		Registering Broadcast Receivers
+		Starting Foreground Services
+		Abuse of Accessibility Service
+
+	TECH STACK:
+		Kotlin for app structure
+		C/C++ for stealth and payload protection
+
+	METHODS:
+		Bangcle Packer
+		Code Obfuscation (ProGuard / R8)
+		Dynamic Code Loading
+		Hide API calls via reflection*
+		Reflection + Dynamic Code Loading [Download encrypted payload -> Load it dynamically -> Use reflection to execute hidden method]
+		Native Code via C/C++ (NDK) [Implement libxyz.so and java calls]
+		Encryption of Payload [Encrypted payload store in assets, Native C++ decrypts it in memory]
+
+	AVOID:
+		Excessive reflection usage
+		Encrypted string constants
+		Dynamic class loading
+		Suspicious invoke() patterns
+		Combined SMS permissions + reflection
+
+	CHECK IGNORE:
+		Emulator properties
+		Debugger presence
+		Root detection
+		Known sandbox files
+
+	ARCHITECTURE:
+		Kotlin layer:
+			App structure
+			UI disguise
+			Permission requests
+			Communication setup
+
+		Native C/C++ layer:
+			Payload decryption
+			Dynamic code loading
+			Anti-analysis logic
+
+	ADVANCE:
+		Anti-Debugging
+		Anti-Emulator
+		Anti-Emulator
+		Direct Syscalls*

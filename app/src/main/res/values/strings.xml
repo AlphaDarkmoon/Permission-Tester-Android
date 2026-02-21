@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Permission Tester</string>
+    <string name="notification_listener">Notification Listener</string>
+    <string name="sms_reading">SMS Reading</string>
+    <string name="accessibility_service">Accessibility Service</string>
+    <string name="accessibility_service_description">Permission testing service</string>
+    <string name="sms_retriever_api">SMS Retriever API</string>
+    <string name="enabled">Enabled</string>
+    <string name="available">Available</string>
+    <string name="not_available">Not Available</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SMS Retriever API Test"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"
+        android:textColor="@android:color/black" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="This screen tests the Google Play Services SMS Retriever API. The API allows apps to automatically retrieve SMS messages without requiring SMS read permissions."
+        android:textSize="14sp"
+        android:layout_marginBottom="24dp"
+        android:textColor="@android:color/darker_gray" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status: Ready"
+        android:textSize="16sp"
+        android:layout_marginBottom="24dp"
+        android:textColor="@android:color/black"
+        android:background="@drawable/status_background"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/btnStartRetriever"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Start SMS Retriever"
+        android:layout_marginBottom="12dp"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/btnStopRetriever"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Stop SMS Retriever"
+        android:enabled="false"
+        android:textAllCaps="false" />
+
+</LinearLayout>
