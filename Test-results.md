@@ -1,11 +1,11 @@
 ## Permission Tester v1.0.0
-- **Notification Listner:** Failed
+- **Notification Listner:** Pass
     - Enables/disables notification access for the app
-- **Accessibility Service:** Failed
+- **Accessibility Service:** Pass
     - Provides access to system accessibility features
 - **SMS Reading:** Pass
     - Allows users to request and verify SMS reading access
-- **SMS Retriever API:** Pass
+- **SMS Retriever API:** Deprecated
     - Checks if the device can automatically retrieve SMS messages
     
 ## Test Status
