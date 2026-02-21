@@ -21,16 +21,21 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import android.widget.Toast
 import android.view.View
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.permissiontester.modules.PermissionModuleRegistry
+import com.example.permissiontester.ui.components.PermissionTestAdapter
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var permissionManager: PermissionManager
+    private lateinit var permissionAdapter: PermissionTestAdapter
 
     private val smsPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         updateSmsButtonState()
+        updatePermissionStatuses()
     }
 
     private val notificationPermissionLauncher = registerForActivityResult(
@@ -41,6 +46,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             Toast.makeText(this, "Notification permission denied", Toast.LENGTH_SHORT).show()
         }
+        updatePermissionStatuses()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,32 +56,13 @@ class MainActivity : AppCompatActivity() {
 
         permissionManager = PermissionManager(this)
 
-        binding.btnNotificationListener.setOnClickListener {
-            openNotificationListenerSettings()
-        }
+        // Initialize the modular permission system
+        initializePermissionModules()
 
-        binding.btnAccessibilityService.setOnClickListener {
-            openAccessibilitySettings()
-        }
-
-        binding.btnNotificationPosting.setOnClickListener {
-            testNotificationPosting()
-        }
-
-        // Arrow button click listeners for testing screens
-        binding.btnSmsReadingArrow.setOnClickListener {
-            val intent = Intent(this, SmsReadingTestActivity::class.java)
-            startActivity(intent)
-        }
-
-        binding.btnSmsRetrieverArrow.setOnClickListener {
-            val intent = Intent(this, SmsRetrieverTestActivity::class.java)
-            startActivity(intent)
-        }
+        // Keep legacy permission launchers for backward compatibility
+        // These will be removed once all modules handle their own permissions
 
         updateSmsButtonState()
-        updateNotificationButtonState()
-        updateAccessibilityButtonState()
         updateSmsRetrieverButtonState()
         updateWorkProfileBadge()
     }
@@ -83,10 +70,9 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateSmsButtonState()
-        updateNotificationButtonState()
-        updateAccessibilityButtonState()
         updateSmsRetrieverButtonState()
         updateWorkProfileBadge()
+        updatePermissionStatuses()
     }
 
     private fun checkSmsPermission(): Boolean {
@@ -117,16 +103,6 @@ class MainActivity : AppCompatActivity() {
     private fun openNotificationListenerSettings() {
         val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
         startActivity(intent)
-    }
-
-    private fun updateNotificationButtonState() {
-        if (checkNotificationListenerEnabled()) {
-            binding.btnNotificationListener.setBackgroundColor(Color.parseColor("#FF4CAF50")) // green
-            binding.btnNotificationListener.text = "Enabled"
-        } else {
-            binding.btnNotificationListener.setBackgroundColor(Color.parseColor("#FF9E9E9E")) // gray
-            binding.btnNotificationListener.text = "Notification Listener"
-        }
     }
 
     private fun checkAccessibilityServiceEnabled(): Boolean {
@@ -234,16 +210,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateAccessibilityButtonState() {
-        if (checkAccessibilityServiceEnabled()) {
-            binding.btnAccessibilityService.setBackgroundColor(Color.parseColor("#FF4CAF50")) // green
-            binding.btnAccessibilityService.text = "Enabled"
-        } else {
-            binding.btnAccessibilityService.setBackgroundColor(Color.parseColor("#FF9E9E9E")) // gray
-            binding.btnAccessibilityService.text = "Accessibility Service"
-        }
-    }
-
     private fun checkGooglePlayServicesAvailable(): Boolean {
         return permissionManager.checkGooglePlayServicesAvailable()
     }
@@ -256,5 +222,45 @@ class MainActivity : AppCompatActivity() {
         } else {
             // Google Play Services not available
         }
+    }
+
+    /**
+     * Initialize the modular permission system
+     */
+    private fun initializePermissionModules() {
+        // Initialize the permission module registry
+        PermissionModuleRegistry.initialize(this, this)
+
+        // Set up the RecyclerView for permission modules
+        setupPermissionRecyclerView()
+
+        // Load available permission modules
+        loadPermissionModules()
+    }
+
+    /**
+     * Set up the RecyclerView for displaying permission modules
+     */
+    private fun setupPermissionRecyclerView() {
+        permissionAdapter = PermissionTestAdapter(this)
+        binding.recyclerViewPermissions.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            adapter = permissionAdapter
+        }
+    }
+
+    /**
+     * Load and display available permission modules
+     */
+    private fun loadPermissionModules() {
+        val availableModules = PermissionModuleRegistry.getAvailableModules()
+        permissionAdapter.setPermissionModules(availableModules)
+    }
+
+    /**
+     * Update the status of all permission modules in the UI
+     */
+    private fun updatePermissionStatuses() {
+        permissionAdapter.updateAllStatuses()
     }
 }

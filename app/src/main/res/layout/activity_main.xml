@@ -76,90 +76,14 @@
             android:layout_marginBottom="32dp"
             android:textColor="@android:color/darker_gray" />
 
-        <LinearLayout
+        <!-- Permission Modules RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewPermissions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/button_background"
-            android:padding="12dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/sms_reading"
-                android:textSize="16sp"
-                android:textColor="@android:color/black" />
-
-            <ImageButton
-                android:id="@+id/btnSmsReadingArrow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@android:drawable/ic_menu_more"
-                android:background="?android:attr/selectableItemBackground"
-                android:contentDescription="Test SMS Reading" />
-
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btnNotificationListener"
-            style="@style/Widget.MaterialComponents.Button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/notification_listener"
-            android:layout_marginBottom="16dp"
-            android:textAllCaps="false"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btnAccessibilityService"
-            style="@style/Widget.MaterialComponents.Button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/accessibility_service"
-            android:layout_marginBottom="16dp"
-            android:textAllCaps="false"
-            android:textSize="16sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="@drawable/button_background"
-            android:padding="12dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/sms_retriever_api"
-                android:textSize="16sp"
-                android:textColor="@android:color/black" />
-
-            <ImageButton
-                android:id="@+id/btnSmsRetrieverArrow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@android:drawable/ic_menu_more"
-                android:background="?android:attr/selectableItemBackground"
-                android:contentDescription="Test SMS Retriever API" />
-
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btnNotificationPosting"
-            style="@style/Widget.MaterialComponents.Button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Test Notification Posting"
-            android:layout_marginBottom="16dp"
-            android:textAllCaps="false"
-            android:textSize="16sp" />
+            tools:listitem="@layout/permission_test_card"
+            tools:itemCount="3" />
 
         </LinearLayout>
 
